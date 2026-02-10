@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Camilla 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fde2e4, #e2f0ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+}
+
+/* Floating nurse icons */
+.icon {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.25;
+    animation: float 10s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+.card {
+    background: #fff;
+    padding: 42px;
+    border-radius: 28px;
+    max-width: 440px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+h1 { color: #d6336c; }
+h2 { color: #444; }
+
+p {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.heartbeat {
+    font-size: 20px;
+    color: #ff5c8a;
+    margin: 15px 0;
+}
+
+.buttons {
+    margin-top: 25px;
+    position: relative;
+    height: 60px;
+}
+
+button {
+    padding: 12px 26px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff5c8a;
+    color: white;
+}
+
+#noBtn {
+    background: #e0e0e0;
+    color: #555;
+    position: absolute;
+}
+
+.countdown {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #d6336c;
+}
+
+.qr {
+    margin-top: 30px;
+}
+
+small { color: #777; }
+</style>
+</head>
+
+<body>
+
+<!-- Floating nurse icons -->
+<div class="icon" style="top:10%; left:15%;">🩺</div>
+<div class="icon" style="top:70%; left:10%;">💉</div>
+<div class="icon" style="top:20%; right:15%;">🩹</div>
+<div class="icon" style="top:65%; right:12%;">❤️‍🩹</div>
+
+<div class="card" id="card">
+    <h1>💖 Camilla Janine I. Chua 💖</h1>
+
+    <p>
+        In every long day, every tiring shift,  
+        and every quiet moment in between —  
+        I hope you remember that <b>Baba</b>  
+        is always so proud of you.
+    </p>
+
+    <div class="heartbeat">── ❤️‍🩹 ──</div>
+
+    <p>
+        Loving you feels safe, gentle,  
+        and comforting…  
+        like something meant to happen  
+        once in a lifetime.
+    </p>
+
+    <h2>Will you be my Valentine? 💘</h2>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+        <button id="noBtn" onmouseover="moveNo()">No 💔</button>
+    </div>
+
+    <div class="countdown" id="countdown"></div>
+
+    <div class="qr">
+        <p><small>Scan this QR to open this page 💞</small></p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=Camilla%20Valentine%20Page%20💖">
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="once-in-a-lifetime.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 150 - 75;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function yesClicked() {
+    document.getElementById("music").play();
+
+    document.body.innerHTML = `
+    <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background: linear-gradient(135deg, #fde2e4, #e2f0ff);
+        font-family: Georgia;
+        text-align:center;
+        padding:20px;">
+        
+        <h1 style="color:#d6336c;">You said YES 😭💖</h1>
+
+        <p style="font-size:22px; color:#444; max-width:500px;">
+            Thank you for being my Valentine, Camilla 🌹<br><br>
+            No matter how hard the days get,<br>
+            <b>Baba</b> will always be right here for you 🩺💗
+        </p>
+
+        <video width="320" autoplay controls style="border-radius:20px; margin-top:20px;">
+            <source src="ending-video.mp4" type="video/mp4">
+        </video>
+    </div>
+    `;
+}
+
+// Countdown
+const targetDate = new Date("February 14, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const d = targetDate - now;
+
+    const days = Math.floor(d / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((d / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((d / (1000 * 60)) % 60);
+    const seconds = Math.floor((d / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `⏳ Valentine’s Day in ${days}d ${hours}h ${minutes}m ${seconds}s`;
+}, 1000);
+</script>
+
+</body>
+</html>
